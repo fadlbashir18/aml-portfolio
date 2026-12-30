@@ -4,7 +4,7 @@
 - **Row count:** 5,078,345
 - **Schema quirk:** The destination account column imported as `Account_1` because DuckDB deduplicated duplicate `Account` CSV headers.
 - **Date range (`min_ts` to `max_ts`):**  2022-09-01 00:00:00 to 2022-09-18 16:18:00
-- **Labeled laundering count & rate:**     Total: 5177  Rate: 10.19% or 0.1019
+- **Labeled laundering count & rate:**     Total: 5177  Rate: 0.1019%
 - **Top payment rails & currencies:** 
 
 ┌────────────────┬────────────────────┬───────────┬─────────────────┐
