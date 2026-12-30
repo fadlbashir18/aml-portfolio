@@ -23,4 +23,4 @@
 └────────────────┴────────────────────┴───────────┴─────────────────┘
 
 
-- **Analyst takeaway:** Extreme class imbalance means raw volume rules will generate heavy false positives—threshold tuning and rail segmentation are mandatory before escalating alerts.
+- **Note:** Extreme class imbalance means raw volume rules will generate heavy false positives—threshold tuning and rail segmentation are mandatory before escalating alerts.
