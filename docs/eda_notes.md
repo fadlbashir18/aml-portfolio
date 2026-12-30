@@ -1,13 +1,14 @@
-┌────────────┬─────────────────────┬───┬─────────────────┬────────────────┐
-│ total_txns │       min_ts        │ … │ laundering_txns │ laundering_pct │
-│   int64    │      timestamp      │ … │     int128      │     double     │
-├────────────┼─────────────────────┼───┼─────────────────┼────────────────┤
-│    5078345 │ 2022-09-01 00:00:00 │ … │            5177 │         0.1019 │
-└────────────┴─────────────────────┴───┴─────────────────┴────────────────┘
-  1 rows       use .last to show entire result        5 columns (4 shown)
+# Exploratory Data Analysis (EDA) Notes
+
+- **Dataset:** IBM HI-Small synthetic AML transactions (`HI-Small_Trans.csv`), loaded into local `aml.duckdb` (`transactions` table).
+- **Row count:** 5,078,345
+- **Schema quirk:** The destination account column imported as `Account_1` because DuckDB deduplicated duplicate `Account` CSV headers.
+- **Date range (`min_ts` to `max_ts`):**  2022-09-01 00:00:00 to 2022-09-18 16:18:00
+- **Labeled laundering count & rate:**     Total: 5177  Rate: 10.19% or 0.1019
+- **Top payment rails & currencies:** 
+
 ┌────────────────┬────────────────────┬───────────┬─────────────────┐
-│ Payment Format │ Receiving Currency │ txn_count │   total_paid    │
-│    varchar     │      varchar       │   int64   │     double      │
+│ Payment Format │ Receiving Currency │ txn_count │   total_paid    │    │
 ├────────────────┼────────────────────┼───────────┼─────────────────┤
 │ Cheque         │ US Dollar          │    708957 │ 269429963512.78 │
 │ Credit Card    │ US Dollar          │    506535 │   1659661152.16 │
@@ -20,5 +21,6 @@
 │ ACH            │ Euro               │    144735 │  85132138094.65 │
 │ Reinvestment   │ Euro               │    116658 │  26030615173.91 │
 └────────────────┴────────────────────┴───────────┴─────────────────┘
-  10 rows                                                 4 columns
 
+
+- **Analyst takeaway:** Extreme class imbalance means raw volume rules will generate heavy false positives—threshold tuning and rail segmentation are mandatory before escalating alerts.
