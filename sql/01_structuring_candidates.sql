@@ -1,4 +1,4 @@
--- Week 2: Pair-level near-threshold structuring candidates (USD, 72h span)
+-- Pair-level near-threshold structuring candidates (USD, 72h span)
 -- Note: is_laundering is kept out of WHERE/HAVING and used only for post-hoc review.
 
 SELECT
